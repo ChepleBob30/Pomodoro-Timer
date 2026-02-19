@@ -1,0 +1,21 @@
+[package]
+name = "pomodoro-timer"
+version = "1.0.0"
+edition = "2024"
+authors = ["ChepleBob <Cheple_Bob@outlook.com>"]
+description = "A simple Pomodoro timer application built on Rust Constructor."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/ChepleBob30/Pomodoro-Timer"
+homepage = "https://github.com/ChepleBob30/Pomodoro-Timer"
+
+[[bin]]
+name = "pomodoro_timer"
+path = "src/main.rs"
+
+[dependencies]
+rust-constructor = "2.8.1"
+egui = "0.33.3"
+eframe = "0.33.3"
+image = "0.25.9"
+chrono = "0.4.43"
