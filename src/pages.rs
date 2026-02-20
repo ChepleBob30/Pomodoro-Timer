@@ -232,10 +232,10 @@ impl eframe::App for RcApp {
                         )
                         .unwrap();
                     self.inner
-                        .add_resource("FocusTime", Variable::default().value(Some([0_u8, 0, 0])))
+                        .add_resource("FocusTime", Variable::default().value(Some([0_u8, 25, 0])))
                         .unwrap();
                     self.inner
-                        .add_resource("BreakTime", Variable::default().value(Some([0_u8, 0, 0])))
+                        .add_resource("BreakTime", Variable::default().value(Some([0_u8, 5, 0])))
                         .unwrap();
                     self.inner
                         .add_resource("State", Variable::default().value(Some(0_u8)))
@@ -696,30 +696,57 @@ impl eframe::App for RcApp {
                                         .unwrap(),
                                 ]);
                                 if state == 0 {
+                                    let break_time = self.string_translator(
+                                        self.inner
+                                            .get_variable::<[u8; 3]>("BreakTime")
+                                            .unwrap()
+                                            .unwrap(),
+                                    );
                                     self.inner
-                                        .modify_variable("HInput", Some("００".to_string()))
+                                        .modify_variable("HInput", Some(break_time[0].clone()))
                                         .unwrap();
                                     self.inner
-                                        .modify_variable("MInput", Some("０５".to_string()))
+                                        .modify_variable("MInput", Some(break_time[1].clone()))
                                         .unwrap();
                                     self.inner
-                                        .modify_variable("SInput", Some("００".to_string()))
+                                        .modify_variable("SInput", Some(break_time[2].clone()))
                                         .unwrap();
                                     self.inner.modify_variable("FocusTime", Some(time)).unwrap();
                                 } else {
+                                    let focus_time = self.string_translator(
+                                        self.inner
+                                            .get_variable::<[u8; 3]>("FocusTime")
+                                            .unwrap()
+                                            .unwrap(),
+                                    );
+                                    self.inner
+                                        .modify_variable("HInput", Some(focus_time[0].clone()))
+                                        .unwrap();
+                                    self.inner
+                                        .modify_variable("MInput", Some(focus_time[1].clone()))
+                                        .unwrap();
+                                    self.inner
+                                        .modify_variable("SInput", Some(focus_time[2].clone()))
+                                        .unwrap();
                                     self.inner.modify_variable("BreakTime", Some(time)).unwrap();
                                 };
                                 state += 1;
                             };
                             if cancel.switched {
+                                let focus_time = self.string_translator(
+                                    self.inner
+                                        .get_variable::<[u8; 3]>("FocusTime")
+                                        .unwrap()
+                                        .unwrap(),
+                                );
                                 self.inner
-                                    .modify_variable("HInput", Some("００".to_string()))
+                                    .modify_variable("HInput", Some(focus_time[0].clone()))
                                     .unwrap();
                                 self.inner
-                                    .modify_variable("MInput", Some("２５".to_string()))
+                                    .modify_variable("MInput", Some(focus_time[1].clone()))
                                     .unwrap();
                                 self.inner
-                                    .modify_variable("SInput", Some("００".to_string()))
+                                    .modify_variable("SInput", Some(focus_time[2].clone()))
                                     .unwrap();
                                 state -= 1;
                             };
@@ -996,14 +1023,20 @@ impl eframe::App for RcApp {
                             let add = self.inner.check_switch_data("Add").unwrap();
                             if add.switched {
                                 state = 0;
+                                let focus_time = self.string_translator(
+                                    self.inner
+                                        .get_variable::<[u8; 3]>("FocusTime")
+                                        .unwrap()
+                                        .unwrap(),
+                                );
                                 self.inner
-                                    .modify_variable("HInput", Some("００".to_string()))
+                                    .modify_variable("HInput", Some(focus_time[0].clone()))
                                     .unwrap();
                                 self.inner
-                                    .modify_variable("MInput", Some("２５".to_string()))
+                                    .modify_variable("MInput", Some(focus_time[1].clone()))
                                     .unwrap();
                                 self.inner
-                                    .modify_variable("SInput", Some("００".to_string()))
+                                    .modify_variable("SInput", Some(focus_time[2].clone()))
                                     .unwrap();
                             };
                             let start = self.inner.check_switch_data("Start").unwrap();
@@ -1059,7 +1092,7 @@ impl eframe::App for RcApp {
                                         )
                                         .hint_text_config(
                                             &TextConfig::default()
-                                                .content(Some(" 停止 ".to_string()))
+                                                .content(Some(" 停止计时 ".to_string()))
                                                 .background_rounding(Some(2_f32))
                                                 .position_size_config(Some(
                                                     PositionSizeConfig::default()
@@ -1160,7 +1193,7 @@ impl eframe::App for RcApp {
                                                 ),
                                                 text_config: TextConfig::default(),
                                                 hint_text_config: TextConfig::default()
-                                                    .content(Some(" 停止计时 ".to_string())),
+                                                    .content(Some(" 暂停计时 ".to_string())),
                                             },
                                             SwitchAppearanceConfig {
                                                 background_config: BackgroundType::Image(
@@ -1170,7 +1203,7 @@ impl eframe::App for RcApp {
                                                 ),
                                                 text_config: TextConfig::default(),
                                                 hint_text_config: TextConfig::default()
-                                                    .content(Some(" 停止计时 ".to_string())),
+                                                    .content(Some(" 暂停计时 ".to_string())),
                                             },
                                         ]),
                                     ui,
@@ -1180,6 +1213,20 @@ impl eframe::App for RcApp {
                             let stop = self.inner.check_switch_data("Stop").unwrap();
                             if stop.switched {
                                 state = 2;
+                                let focus_time = self.string_translator(
+                                    self.inner
+                                        .get_variable::<[u8; 3]>("FocusTime")
+                                        .unwrap()
+                                        .unwrap(),
+                                );
+                                let text = self
+                                    .inner
+                                    .get_resource_mut::<Text>("Timer", "rust_constructor::Text")
+                                    .unwrap();
+                                text.content = format!(
+                                    "{}:{}:{}",
+                                    focus_time[0], focus_time[1], focus_time[2]
+                                );
                                 let start = self
                                     .inner
                                     .get_resource_mut::<Switch>("Start", "rust_constructor::Switch")
@@ -1228,7 +1275,7 @@ impl eframe::App for RcApp {
                                         };
                                     } else {
                                         total_time[2] -= 1;
-                                        if total_time[2] == 0 {
+                                        if total_time == [0, 0, 0] {
                                             if state == 3 {
                                                 state += 1;
                                             } else {
@@ -1249,7 +1296,23 @@ impl eframe::App for RcApp {
                                             }),
                                         )
                                         .unwrap();
-                                    let time = self.string_translator(total_time);
+                                    let time = if total_time != [0, 0, 0] {
+                                        self.string_translator(total_time)
+                                    } else if state == 4 {
+                                        self.string_translator(
+                                            self.inner
+                                                .get_variable::<[u8; 3]>("BreakTime")
+                                                .unwrap()
+                                                .unwrap(),
+                                        )
+                                    } else {
+                                        self.string_translator(
+                                            self.inner
+                                                .get_variable::<[u8; 3]>("FocusTime")
+                                                .unwrap()
+                                                .unwrap(),
+                                        )
+                                    };
                                     let text = self
                                         .inner
                                         .get_resource_mut::<Text>("Timer", "rust_constructor::Text")
@@ -1296,9 +1359,9 @@ impl eframe::App for RcApp {
                     text.content = match state {
                         0 => " 专注时长 ".to_string(),
                         1 => " 休息时长 ".to_string(),
-                        2 => " 已准备就绪 ".to_string(),
-                        3 => " 现在是专注时间 ".to_string(),
-                        4 => " 现在是休息时间 ".to_string(),
+                        2 => " Pomodoro-Timer ".to_string(),
+                        3 => " 专注时间 ".to_string(),
+                        4 => " 休息时间 ".to_string(),
                         _ => "???".to_string(),
                     };
                 });

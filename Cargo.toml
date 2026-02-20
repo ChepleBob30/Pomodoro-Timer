@@ -1,6 +1,6 @@
 [package]
 name = "pomodoro-timer"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 authors = ["ChepleBob <Cheple_Bob@outlook.com>"]
 description = "A simple Pomodoro timer application built on Rust Constructor."

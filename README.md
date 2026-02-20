@@ -5,7 +5,7 @@
 [![作者: ChepleBob](https://img.shields.io/badge/作者-ChepleBob-00B4D8)](https://github.com/ChepleBob30)
 [![语言: Rust](https://img.shields.io/badge/语言-Rust-5F4C49)](https://www.rust-lang.org/)
 [![许可证: MIT](https://img.shields.io/badge/许可证-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![版本](https://img.shields.io/badge/版本-v1.0.0-421463)](https://github.com/ChepleBob30/Pomodoro-Timer/releases)
+[![版本](https://img.shields.io/badge/版本-v1.0.1-421463)](https://github.com/ChepleBob30/Pomodoro-Timer/releases)
 
 ---
 
@@ -22,9 +22,10 @@
 
 ## 版本更新信息
 
-- 目前的最新版本为`v1.0.0`。
-  - 本更新提供了最基础的番茄钟计时功能，但没有进行打磨。
-    - 之后的更新细则将在这里呈现。
+- 目前的最新版本为`v1.0.1`。
+  - 本更新完善了一些细节并修复了几个问题。
+    - 修复了计时器在秒数为0时会误判计时结束的问题；
+    - 优化了初始时间显示。
 ---
 
 ## 简介
